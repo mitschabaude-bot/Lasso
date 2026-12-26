@@ -102,7 +102,9 @@ instance {α} [BEq α] [LawfulBEq α] : LawfulBEq (NNF α) where
 instance {α} [BEq α] [Hashable α] [inst : LawfulHashable α] : LawfulHashable (NNF α) where
   hash_eq := by
     intro a ; induction a <;> intro b <;> cases b <;> try solve | simp [BEq.beq, instBEqNNF.beq]
-    all_goals simp [BEq.beq, instBEqNNF.beq, hash, instHashableNNF.hash] at * ; try grind
+    all_goals simp only [BEq.beq, instBEqNNF.beq, hash] at *
+    all_goals try unfold instHashableNNF.hash
+    all_goals try grind
     all_goals intro h ; have := inst.hash_eq _ _ h ; grind
 
 namespace NNF

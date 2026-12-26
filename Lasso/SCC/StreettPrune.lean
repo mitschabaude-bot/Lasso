@@ -3417,7 +3417,7 @@ theorem pruneLoop_none_refuted (cs : CompiledSpec State L) (hcs : cs.WF) (hmono 
   refine pruneLoop.partial_correctness cs cs.spec
     (fun _ q r => r.1 = none →
       ∀ C ∈ q, RRefuted cs.spec (committedOpts cs C.regions) (C.region cs) C.states) ?_
-  intro f ih e q r hr hnone
+  intro f _ ih e q r hr hnone
   cases q with
   | nil => intro C hC; simp at hC
   | cons C rest =>
@@ -3583,7 +3583,7 @@ theorem pruneLoop_found (cs : CompiledSpec State L) (hcs : cs.WF) (Q : State →
           (candidateRun cs cs.spec C).1 = some (anchor, stem) ∧
           (candidateRun cs cs.spec C).2.witness = wit ∧
           (candidateRun cs cs.spec C).2.witnessOpts = wopts) ?_
-  intro f ih e q r hr hQ anchor wit wopts D hfound
+  intro f _ ih e q r hr hQ anchor wit wopts D hfound
   cases q with
   | nil =>
     simp at hr

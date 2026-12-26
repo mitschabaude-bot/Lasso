@@ -226,7 +226,7 @@ theorem dfsGoM_lockstep (sysStep : LSys.StepFn α σ) {L : Type w} (cs : Compile
       AuxAll (fun v => r.2.2.table.Expanded sysStep v.1) r.2.1 ∧
       ∀ F : IdTable σ, F.Indexed → r.2.2.table.Extends F →
         dfsGoP (streettOpsP cs cr) succs edgeMarks (shipped F) aux (stk.map (·.1)) = some (r.1, r.2.1)) ?_
-  intro dfsGo' ih m aux stk r hr hinv
+  intro dfsGo' _ ih m aux stk r hr hinv
   obtain ⟨hI, hA, hS⟩ := hinv
   cases stk with
   | nil =>
@@ -515,7 +515,7 @@ theorem pruneLoopM_lockstep (sysStep : LSys.StepFn α σ) (tgba : TGBA α) (cs :
       ∀ F : IdTable σ, F.Indexed → r.2.2.table.Extends F →
         pruneLoopP cs (TGBAProduct.keptExpandWithOptsOfStep tgba (snap sysStep F) cs) explored cands
           = some (r.1, r.2.1)) ?_
-  intro loop ih explored cands m r hr hI hc
+  intro loop _ ih explored cands m r hr hI hc
   cases cands with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -578,7 +578,7 @@ theorem pruneLoopP_sameShape {L : Type x} {cs₁ cs₂ : CompiledSpec State L} (
     ∀ explored cands r, pruneLoopP cs₁ re explored cands = some r → pruneLoopP cs₂ re explored cands = some r := by
   refine pruneLoopP.partial_correctness cs₁ re
     (fun explored cands r => pruneLoopP cs₂ re explored cands = some r) ?_
-  intro loop ih explored cands r hr
+  intro loop _ ih explored cands r hr
   rw [pruneLoopP.eq_def]
   cases cands with
   | nil => exact hr

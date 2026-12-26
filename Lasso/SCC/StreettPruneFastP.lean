@@ -276,7 +276,7 @@ theorem dfsGoP_le (cs : CompiledSpec State L) (cr : Nat) (succs : State → Arra
       dfsGo (streettOpsF cs cr) succs edgeMarks expand aux stk = some r := by
   refine dfsGoP.partial_correctness (streettOpsP cs cr) succs edgeMarks expand
     (fun aux stk r => dfsGo (streettOpsF cs cr) succs edgeMarks expand aux stk = some r) ?_
-  intro dfsGoP' ih aux stk r hr
+  intro dfsGoP' _ ih aux stk r hr
   cases stk with
   | nil => rw [dfsGo.eq_def]; exact hr
   | cons step rest =>
@@ -335,7 +335,7 @@ theorem dfsGoF_le (cs : CompiledSpec State L) (cr : Nat) (succs : State → Arra
       dfsGoP (streettOpsP cs cr) succs edgeMarks expand aux stk = some r := by
   refine dfsGo.partial_correctness (streettOpsF cs cr) succs edgeMarks expand
     (fun aux stk r => dfsGoP (streettOpsP cs cr) succs edgeMarks expand aux stk = some r) ?_
-  intro dfsGo' ih aux stk r hr
+  intro dfsGo' _ ih aux stk r hr
   cases stk with
   | nil => rw [dfsGoP.eq_def]; exact hr
   | cons step rest =>
@@ -478,7 +478,7 @@ theorem pruneLoopP_le (cs : CompiledSpec State L)
       pruneLoopF cs regionExpand n cands = some r := by
   refine pruneLoopP.partial_correctness cs regionExpand
     (fun n cands r => pruneLoopF cs regionExpand n cands = some r) ?_
-  intro pruneLoopP' ih n cands r hr
+  intro pruneLoopP' _ ih n cands r hr
   cases cands with
   | nil => rw [pruneLoopF.eq_def]; exact hr
   | cons c rest =>
@@ -497,7 +497,7 @@ theorem pruneLoopF_le' (cs : CompiledSpec State L)
       pruneLoopP cs regionExpand n cands = some r := by
   refine pruneLoopF.partial_correctness cs regionExpand
     (fun n cands r => pruneLoopP cs regionExpand n cands = some r) ?_
-  intro pruneLoopF' ih n cands r hr
+  intro pruneLoopF' _ ih n cands r hr
   cases cands with
   | nil => rw [pruneLoopP.eq_def]; exact hr
   | cons c rest =>

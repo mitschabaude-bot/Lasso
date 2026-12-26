@@ -2294,7 +2294,7 @@ theorem dijkstra_dead_not_accepting [LawfulBEq State] [LawfulHashable State] [In
         InternallyConnected succs (dijkstraSccHint r.2) ∧
         AcceptingMarks succs edgeMarks numMarks (dijkstraSccHint r.2) ∧
         anchor ∈ dijkstraSccHint r.2)) ?_
-  intro go ih aux stack r hr
+  intro go _ ih aux stack r hr
   cases stack with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -3965,7 +3965,7 @@ theorem dijkstraGo_dead_not_accepting [LawfulBEq State] [LawfulHashable State] [
         ∃ hs : stem ≠ [], stem.head hs ∈ initialStates ∧
           (∀ i, (hi : i + 1 < stem.length) → stem[i + 1] ∈ succs (stem[i])) ∧
           stem.getLast hs = anchor)) ?_
-  intro go ih roots aux r hr
+  intro go _ ih roots aux r hr
   cases roots with
   | nil =>
     simp only [Option.some.injEq] at hr

@@ -1413,7 +1413,7 @@ theorem dfsGo_lockstep [Inhabited State] [LawfulBEq State] [LawfulHashable State
       ∀ stk : List (DFSStep State Nat), stk.map DFSStep.strip = stkF.map DFSStep.strip →
       ∃ r, dfsGo (streettOps cs cr) succs edgeMarks expand auxF.proj stk = some r ∧
         rF.1 = r.1 ∧ rF.2.proj = r.2 ∧ (rF.1 = none → InvF succs expandOpts [] rF.2)) ?_
-  intro dfsGoF ih auxF stkF rF hr hinv stk hstk
+  intro dfsGoF _ ih auxF stkF rF hr hinv stk hstk
   cases stkF with
   | nil =>
     cases stk with
@@ -1550,7 +1550,7 @@ theorem dfsGo_lockstep_rev [Inhabited State] [LawfulBEq State] [LawfulHashable S
       InvF succs expandOpts stkF auxF → stk.map DFSStep.strip = stkF.map DFSStep.strip →
       ∃ rF, dfsGo (streettOpsF cs cr) (fun _ => #[]) (fun _ _ => Std.HashSet.emptyWithCapacity 0)
         expandOpts auxF stkF = some rF ∧ rF.1 = r.1 ∧ rF.2.proj = r.2) ?_
-  intro dfsGoP ih aux stk r hr auxF stkF haux hinv hstk
+  intro dfsGoP _ ih aux stk r hr auxF stkF haux hinv hstk
   subst haux
   cases stkF with
   | nil =>
@@ -1724,7 +1724,7 @@ theorem dfsGo_witOK [Inhabited State] [LawfulBEq State] [LawfulHashable State]
   refine dfsGo.partial_correctness (streettOpsF cs cr) (fun _ => #[])
     (fun _ _ => Std.HashSet.emptyWithCapacity 0) expandOpts
     (fun auxF stkF rF => InvF succs expandOpts stkF auxF → WitOK succs rF.2) ?_
-  intro dfsGoF ih auxF stkF rF hr hinv
+  intro dfsGoF _ ih auxF stkF rF hr hinv
   cases stkF with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -2068,7 +2068,7 @@ theorem pruneLoopF_le [Inhabited State] [LawfulBEq State] [LawfulHashable State]
       pruneLoop cs rspec n cands = some (dropWS r) ∧ WSOK cs rspec r := by
   refine pruneLoopF.partial_correctness cs regionExpandOpts
     (fun n cands r => pruneLoop cs rspec n cands = some (dropWS r) ∧ WSOK cs rspec r) ?_
-  intro pruneLoopF' ih n cands r hr
+  intro pruneLoopF' _ ih n cands r hr
   cases cands with
   | nil =>
     rw [pruneLoop]
@@ -2107,7 +2107,7 @@ theorem pruneLoop_le [Inhabited State] [LawfulBEq State] [LawfulHashable State]
   refine pruneLoop.partial_correctness cs rspec
     (fun n cands r => ∃ rF, pruneLoopF cs regionExpandOpts n cands = some rF ∧ dropWS rF = r ∧
       WSOK cs rspec rF) ?_
-  intro pruneLoop' ih n cands r hr
+  intro pruneLoop' _ ih n cands r hr
   cases cands with
   | nil =>
     simp only [Option.some.injEq] at hr

@@ -461,7 +461,7 @@ theorem exploreState_wf (cv : ConcreteVWAA α) (finals : Array Nat) :
     (fun (e : Nat) (st : TGBAConstructState α) (r : Nat × TGBAConstructState α) =>
       Extends st r.2 ∧ (∃ e0 : Nat, r.2.visited[e0]? = some r.1) ∧
       (TransitionsWF finals st → TransitionsWF finals r.2)) ?_
-  intro exploreState ih e st r hr
+  intro exploreState _ ih e st r hr
   have hfold : ∀ l : List (DNF α × Nat × Nat),
       (∀ g e' mk, (g, e', mk) ∈ l → ∀ i, mk.testBit i = true → i < finals.size) →
       ∀ (accInit : Array (DNF α × Nat × Nat)) (stf : TGBAConstructState α)
@@ -595,7 +595,7 @@ theorem exploreState_injective (cv : ConcreteVWAA α) (finals : Array Nat) :
     (fun (e : Nat) (st : TGBAConstructState α) (r : Nat × TGBAConstructState α) =>
       Extends st r.2 ∧ r.2.visited[e]? = some r.1 ∧
       (NextIdBound st → NextIdBound r.2) ∧ (NextIdBound st → VisitedInjective st → VisitedInjective r.2)) ?_
-  intro exploreState ih e st r hr
+  intro exploreState _ ih e st r hr
   have hfold : ∀ l : List (DNF α × Nat × Nat),
       ∀ (accInit : Array (DNF α × Nat × Nat)) (stf : TGBAConstructState α)
         (r : Array (DNF α × Nat × Nat) × TGBAConstructState α),
@@ -690,7 +690,7 @@ theorem exploreState_denotes (cv : ConcreteVWAA α) (finals : Array Nat) :
     (fun (e : Nat) (st : TGBAConstructState α) (r : Nat × TGBAConstructState α) =>
       Extends st r.2 ∧ r.2.visited[e]? = some r.1 ∧
       (Denotes finals cv st → Denotes finals cv r.2)) ?_
-  intro exploreState ih e st r hr
+  intro exploreState _ ih e st r hr
   have hfold : ∀ l : List (DNF α × Nat × Nat),
       ∀ (accInit : Array (DNF α × Nat × Nat)) (processed : List (DNF α × Nat × Nat))
         (stf : TGBAConstructState α) (r : Array (DNF α × Nat × Nat) × TGBAConstructState α),
@@ -842,7 +842,7 @@ theorem exploreState_finished (cv : ConcreteVWAA α) (finals : Array Nat) :
   refine exploreState.partial_correctness cv finals
     (fun (e : Nat) (st : TGBAConstructState α) (r : Nat × TGBAConstructState α) =>
       ∀ pending, FinishedExcept st pending → FinishedExcept r.2 pending) ?_
-  intro exploreState ih e st r hr
+  intro exploreState _ ih e st r hr
   have hfold : ∀ l : List (DNF α × Nat × Nat),
       ∀ (accInit : Array (DNF α × Nat × Nat)) (stf : TGBAConstructState α)
         (r : Array (DNF α × Nat × Nat) × TGBAConstructState α),

@@ -251,7 +251,7 @@ private theorem dfsGo_enumOpsFast_of_some (ops : DFSOps.{u,v,w} State) (V : Lowl
   refine dfsGo.partial_correctness (enumOps ops V) succs edgeMarks expand
     (fun aux stack r => dfsGo (enumOpsFast ops V) succs edgeMarks expand (forgetSnapshots aux) stack =
       some (r.1, forgetSnapshots r.2)) ?_
-  intro f ih aux stack r hr
+  intro f _ ih aux stack r hr
   rw [dfsGo.eq_def]
   cases stack with
   | nil =>
@@ -293,7 +293,7 @@ private theorem dfsGo_enumOps_of_fast_some (ops : DFSOps.{u,v,w} State) (V : Low
   refine dfsGo.partial_correctness (enumOpsFast ops V) succs edgeMarks expand
     (fun b stack _ => ∀ aux : (enumOps ops V).Aux, forgetSnapshots aux = b →
       ∃ r, dfsGo (enumOps ops V) succs edgeMarks expand aux stack = some r) ?_
-  intro f ih b stack r' hr' aux hb
+  intro f _ ih b stack r' hr' aux hb
   subst hb
   rw [dfsGo.eq_def]
   cases stack with
@@ -566,7 +566,7 @@ private theorem dfsGo_base_eq (ops : DFSOps.{u,v,w} State) (V : LowlinkView ops)
   refine dfsGo.partial_correctness (enumOps ops V) succs edgeMarks expand
     (fun aux stack r => ∀ r', dfsGo ops succs edgeMarks expand aux.1 stack = some r' → r'.1 = none →
       r.1 = none ∧ r.2.1 = r'.2) ?_
-  intro f ih aux stack r hr
+  intro f _ ih aux stack r hr
   cases stack with
   | nil =>
     intro r' hr' _
@@ -757,7 +757,7 @@ private theorem dfsGo_recorded (ops : DFSOps State) (V : LowlinkView ops)
       RecordedWF ops V aux.2 → RecordedWF ops V r.2.2 := by
   refine dfsGo.partial_correctness (enumOps ops V) succs edgeMarks expand
     (fun aux stack r => RecordedWF ops V aux.2 → RecordedWF ops V r.2.2) ?_
-  intro dfsGo ih aux stack r hr
+  intro dfsGo _ ih aux stack r hr
   cases stack with
   | nil =>
     intro h
@@ -862,7 +862,7 @@ private theorem dfsGo_enum_none (ops : DFSOps.{u,v,w} State) (V : LowlinkView op
       (r : Option (State × List State) × (enumOps ops V).Aux),
       dfsGo (enumOps ops V) succs edgeMarks expand aux stack = some r → r.1 = none := by
   refine dfsGo.partial_correctness (enumOps ops V) succs edgeMarks expand (fun _ _ r => r.1 = none) ?_
-  intro f ih aux stack r hr
+  intro f _ ih aux stack r hr
   cases stack with
   | nil => simp only [Option.some.injEq] at hr; rw [← hr]
   | cons step rest =>
@@ -2837,7 +2837,7 @@ private theorem dfsGo_enumWF [Inhabited State] (ops : DFSOps.{u,v,w} State) (V :
       (∀ st ∈ stack, Reachable initialStates succs st.state) →
       EnumWF ops V succs edgeMarks initialStates aux.1 aux.2 (V.grayOf stack) →
       EnumWF ops V succs edgeMarks initialStates r.2.1 r.2.2 []) ?_
-  intro f ih aux stack r hr
+  intro f _ ih aux stack r hr
   cases stack with
   | nil =>
     intro _ _ _ hwf
@@ -3109,7 +3109,7 @@ private theorem dfsGo_searchOutcome [Inhabited State] (ops : DFSOps.{u,v,w} Stat
       (∀ st ∈ stack, Reachable initialStates succs st.state) →
       SearchWF ops V succs edgeMarks initialStates aux (V.grayOf stack) →
       SearchOutcome ops V succs edgeMarks initialStates r) ?_
-  intro f ih aux stack r hr
+  intro f _ ih aux stack r hr
   cases stack with
   | nil =>
     intro _ _ _ hwf
@@ -3352,7 +3352,7 @@ private theorem dfsGo_recordedAt [Inhabited State] (ops : DFSOps.{u,v,w} State) 
       SearchWF ops V succs edgeMarks initialStates aux.1 (V.grayOf stack) →
       RecordedAt ops V succs edgeMarks initialStates R aux.2 aux.1 →
       RecordedAt ops V succs edgeMarks initialStates R r.2.2 r.2.1) ?_
-  intro f ih aux stack r hr
+  intro f _ ih aux stack r hr
   cases stack with
   | nil =>
     intro _ _ _ _ _ hrec

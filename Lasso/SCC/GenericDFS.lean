@@ -349,7 +349,7 @@ theorem dfsGo_touched_reachable [LawfulBEq State] (ops : DFSOps State) (succs : 
       (∀ st ∈ stack, ∀ x ∈ st.succ, x ∈ succs st.state) →
       ∀ s, ops.getStatus r.2 s ≠ .unknown →
         ops.getStatus aux s ≠ .unknown ∨ Reachable initialStates succs s) ?_
-  intro dfsGo ih aux stack r hr
+  intro dfsGo _ ih aux stack r hr
   cases stack with
   | nil =>
     intro _ _ _ s hstatus
@@ -463,7 +463,7 @@ theorem dfsGo_status_monotone (ops : DFSOps State) (succs : State → Array Stat
     ∀ s, ops.getStatus aux s ≠ .unknown → ops.getStatus r.2 s ≠ .unknown := by
   refine dfsGo.partial_correctness ops succs edgeMarks expand
     (fun aux stack r => L.WellFormed aux → ∀ s, ops.getStatus aux s ≠ .unknown → ops.getStatus r.2 s ≠ .unknown) ?_
-  intro dfsGo ih aux stack r hr
+  intro dfsGo _ ih aux stack r hr
   cases stack with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -610,7 +610,7 @@ theorem dfsGo_stem_path [LawfulBEq State] (ops : DFSOps State) (succs : State �
         ∃ hs : stem ≠ [], stem.head hs ∈ initialStates ∧
           (∀ i, (hi : i + 1 < stem.length) → stem[i + 1] ∈ succs (stem[i])) ∧
           stem.getLast hs = anchor) ?_
-  intro go ih aux stack r hr
+  intro go _ ih aux stack r hr
   cases stack with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -781,7 +781,7 @@ theorem dfsGo_closed [LawfulBEq State] (ops : DFSOps State) (succs : State → A
       (∀ t, ops.getStatus aux t ≠ .unknown → (∀ st ∈ stack, st.state ≠ t) →
         ∀ x ∈ succs t, ops.getStatus aux x ≠ .unknown) →
       ∀ t, ops.getStatus r.2 t ≠ .unknown → ∀ x ∈ succs t, ops.getStatus r.2 x ≠ .unknown) ?_
-  intro dfsGo ih aux stack r hr
+  intro dfsGo _ ih aux stack r hr
   cases stack with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -1055,7 +1055,7 @@ theorem dfsGo_wellFormed (ops : DFSOps State) (succs : State → Array State)
     dfsGo ops succs edgeMarks expand aux stack = some r → L.WellFormed aux → L.WellFormed r.2 := by
   refine dfsGo.partial_correctness ops succs edgeMarks expand
     (fun aux stack r => L.WellFormed aux → L.WellFormed r.2) ?_
-  intro dfsGo ih aux stack r hr
+  intro dfsGo _ ih aux stack r hr
   cases stack with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -1340,7 +1340,7 @@ theorem genericDFSGo_closed [LawfulBEq State] (ops : DFSOps State) (succs : Stat
     (fun roots aux r => (∀ q ∈ roots, P q) → r.1 = none → L.WellFormed aux →
       (∀ t, ops.getStatus aux t ≠ .unknown → ∀ x ∈ succs t, ops.getStatus aux x ≠ .unknown) →
       L.WellFormed r.2 ∧ (∀ t, ops.getStatus r.2 t ≠ .unknown → ∀ x ∈ succs t, ops.getStatus r.2 x ≠ .unknown)) ?_
-  intro genericDFSGo ih roots aux r hr
+  intro genericDFSGo _ ih roots aux r hr
   cases roots with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -1396,7 +1396,7 @@ theorem genericDFSGo_status_monotone [LawfulBEq State] (ops : DFSOps State) (suc
   refine genericDFSGo.partial_correctness ops succs edgeMarks expand
     (fun roots aux r => (∀ q ∈ roots, P q) → L.WellFormed aux →
       ∀ s, ops.getStatus aux s ≠ .unknown → ops.getStatus r.2 s ≠ .unknown) ?_
-  intro genericDFSGo ih roots aux r hr
+  intro genericDFSGo _ ih roots aux r hr
   cases roots with
   | nil =>
     simp only [Option.some.injEq] at hr
@@ -1512,7 +1512,7 @@ theorem genericDFS_roots_touched [LawfulBEq State] (ops : DFSOps State) (succs :
     (fun roots aux r => (∀ q ∈ roots, P q) → r.1 = none → L.WellFormed aux →
       (∀ q ∈ roots, ops.getStatus r.2 q ≠ .unknown) ∧
         (∀ s, ops.getStatus aux s ≠ .unknown → ops.getStatus r.2 s ≠ .unknown)) ?_
-  intro go ih roots aux r hr
+  intro go _ ih roots aux r hr
   cases roots with
   | nil =>
     simp only [Option.some.injEq] at hr
